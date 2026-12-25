@@ -8,6 +8,7 @@
     "start": "electron .",
     "test": "node --test \"test/*.test.js\"",
     "test:app": "electron test/app/e2e.js",
+    "test:cpu": "electron test/app/cpu.js",
     "errors": "node test/error-table.js",
     "preview": "node test/fixtures/preview.js"
   },

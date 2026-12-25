@@ -12,6 +12,7 @@
 const SAME = 8; // tyle może różnić się kanał koloru, żeby uznać kolory za takie same
 const SHARP = 20; // od takiej różnicy przejście jest wyraźną granicą
 const MAX_BORDER = 4; // najgrubsza ramka paska w pikselach
+const MAX_LINE = 3; // najgrubsza kreska siatki, którą pomijamy
 const MIN_LENGTH = 40; // krótszych obiektów nie czytamy, bo 1 px to ponad 2%
 const MIN_RATIO = 4; // pasek jest co najmniej 4 razy dłuższy niż wyższy
 const MIN_VOTES = 0.35; // tyle wierszy paska musi wskazać tę samą granicę
@@ -129,6 +130,22 @@ function borderWidth(image, y, edge, step) {
   return Infinity;
 }
 
+// Idzie w lewo, dopóki trwa kolor pustej części. Przeskakuje cienkie kreski,
+// za którymi ten kolor wraca, np. siatkę wykresu w oknie kopiowania Windows.
+function findBoundary(image, y, left, right, trail) {
+  const isEmpty = (x) => x >= left && differenceAt(image, x, y, trail) <= SAME;
+  let boundary = right;
+  while (boundary > left) {
+    if (isEmpty(boundary - 1)) { boundary--; continue; }
+    let line = 1;
+    while (line <= MAX_LINE && !isEmpty(boundary - 1 - line)) line++;
+    const returns = line <= MAX_LINE && [1, 2, 3].every((i) => isEmpty(boundary - 1 - line - i));
+    if (!returns) return boundary;
+    boundary -= line;
+  }
+  return boundary;
+}
+
 // Czyta jeden wiersz pikseli. Idzie od prawej, dopóki kolor jest taki jak na
 // końcu paska. Miejsce, w którym kolor się zmienia, to granica wypełnienia.
 //   split  – po lewej inny kolor niż po prawej: zwykły pasek
@@ -152,8 +169,7 @@ function readRow(image, background, box, y) {
   right -= border;
 
   const trail = colorAt(image, right, y);
-  let boundary = right;
-  while (boundary > left && differenceAt(image, boundary - 1, y, trail) <= SAME) boundary--;
+  const boundary = findBoundary(image, y, left, right, trail);
   const lead = colorAt(image, Math.min(left + 1, Math.max(left, boundary - 1)), y);
   const found = { y, left, right, lead, trail, boundary };
 
@@ -163,8 +179,9 @@ function readRow(image, background, box, y) {
     while (differenceAt(image, start, y, trail) <= SAME) start++;
     return { ...found, type: 'island', start };
   }
-  // Łagodne przejście to gradient, a nie granica.
-  const sharp = differenceAt(image, Math.max(left, boundary - 3), y, trail) >= SHARP;
+  // Łagodne przejście to gradient, a nie granica. Patrzymy kilka pikseli w głąb,
+  // bo tuż przy granicy może akurat stać kreska siatki.
+  const sharp = [1, 3, 6].some((step) => differenceAt(image, Math.max(left, boundary - step), y, trail) >= SHARP);
   return { ...found, type: sharp ? 'split' : 'plain' };
 }
 

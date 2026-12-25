@@ -23,6 +23,7 @@ const BAR_KINDS = {
   'ramka i zaokrąglenie': { border: '#8a8a8a', track: '#ffffff', radius: 7 },
   'cienki tor (Windows 11)': { thickness: 4, trackThickness: 1, track: '#8a8a8a', fill: '#005fb8', radius: 2, roundFill: true },
   'napis na pasku': (p) => ({ thickness: 24, height: 70, label: `${Math.round(p)}%` }),
+  'wykres kopiowania Windows': { height: 130, thickness: 80, length: 326, left: 16, border: '#bcbcbc', track: '#ffffff', fill: '#a8e690', grid: '#cdeccd' },
   'szum obrazu': { noise: 3 },
   'skala 125%': { left: 30.25, top: 22.5, length: 290.5, thickness: 17.5, radius: 5 },
 };

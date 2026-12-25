@@ -104,6 +104,7 @@ const BAR_DEFAULTS = {
   border: null, // kolor ramki
   trackThickness: null, // cieńszy tor, jak w Windows 11
   label: null, // napis na środku paska
+  grid: null, // kolor siatki, jak na wykresie w oknie kopiowania Windows
   noise: 0,
   percent: 50,
   segment: null, // [początek, koniec] 0..1: pasek bez końca zamiast postępu
@@ -145,6 +146,13 @@ function drawBar(options = {}) {
     return color;
   };
   fillRect(image, fill, colorAt, inner);
+
+  if (o.grid) {
+    const lineColor = hex(o.grid);
+    for (let x = inner.x + 58; x < inner.x + inner.width; x += 59) fillRect(image, { ...inner, x, width: 2 }, () => lineColor);
+    for (let y = inner.y + 19; y < inner.y + inner.height; y += 20) fillRect(image, { ...inner, y, height: 1 }, () => lineColor);
+    fillRect(image, { ...inner, y: inner.y + inner.height * 0.65, height: 2 }, () => [0, 0, 0]);
+  }
 
   if (o.label) {
     const x = Math.round(o.left + o.length / 2 - o.label.length * 6);

@@ -114,6 +114,11 @@ async function readOnce(current) {
 }
 
 function updateView(current, view) {
+  if (current.view?.state !== view.state) {
+    // Inne okno „zawsze na wierzchu” mogło nas przykryć.
+    current.outline.moveTop();
+    current.patch.moveTop();
+  }
   current.view = view;
   const data = { language: language(), ...describe(view, language()) };
   sendWhenReady(current.patch, data);
