@@ -22,8 +22,9 @@ function createRandom(seed) {
 
 function createImage(width, height, background) {
   const image = { width, height, data: new Uint8ClampedArray(width * height * 4) };
-  const color = hex(background);
-  for (let i = 0; i < image.data.length; i += 4) image.data.set([...color, 255], i);
+  // Cały piksel naraz jako jedna liczba 32-bitowa: dużo szybciej niż po kanale.
+  const [r, g, b] = hex(background);
+  new Uint32Array(image.data.buffer).fill(((255 << 24) | (b << 16) | (g << 8) | r) >>> 0);
   return image;
 }
 
@@ -71,6 +72,7 @@ const GLYPHS = {
 };
 
 function drawText(image, text, left, top, color, scale = 2) {
+  const ink = hex(color);
   [...text].forEach((char, index) => {
     const glyph = GLYPHS[char];
     if (!glyph) return; // spacja
@@ -78,7 +80,7 @@ function drawText(image, text, left, top, color, scale = 2) {
       if (bit === '0') return;
       const x = left + (index * 6 + (i % 5)) * scale;
       const y = top + Math.floor(i / 5) * scale;
-      fillRect(image, { x, y, width: scale, height: scale }, () => hex(color));
+      fillRect(image, { x, y, width: scale, height: scale }, () => ink);
     });
   });
 }
@@ -120,8 +122,10 @@ function drawBar(options = {}) {
     ? { ...inner, y: inner.y + Math.floor((inner.height - o.trackThickness) / 2), height: o.trackThickness, radius: 0 }
     : inner;
 
-  if (o.border) fillRect(image, outer, () => hex(o.border));
-  fillRect(image, track, () => hex(o.track));
+  const borderColor = o.border && hex(o.border);
+  const trackColor = hex(o.track);
+  if (o.border) fillRect(image, outer, () => borderColor);
+  fillRect(image, track, () => trackColor);
 
   const [from, to] = o.segment || [0, o.percent / 100];
   const fill = {
@@ -159,18 +163,25 @@ function drawPhoto({ width = 360, height = 120, margin = 0, seed = 1 } = {}) {
     grid: Array.from({ length: (Math.ceil(width / size) + 2) * (Math.ceil(height / size) + 2) },
       () => [random(), random(), random()]),
   }));
-  const photo = { x: margin, y: margin, width: width - 2 * margin, height: height - 2 * margin };
-  fillRect(image, photo, (x, y) => {
-    let color = [0, 0, 0];
-    layers.forEach(({ size, columns, grid }, level) => {
-      const gx = Math.floor(x / size), gy = Math.floor(y / size);
-      const at = (dx, dy) => grid[(gy + dy) * columns + gx + dx];
-      const tx = x / size - gx, ty = y / size - gy;
-      const value = mix(mix(at(0, 0), at(1, 0), tx), mix(at(0, 1), at(1, 1), tx), ty);
-      color = color.map((c, i) => c + value[i] * 255 * [0.5, 0.25, 0.15, 0.1][level]);
-    });
-    return color;
-  });
+  const weights = [0.5, 0.25, 0.15, 0.1];
+  for (let y = margin; y < height - margin; y++) {
+    for (let x = margin; x < width - margin; x++) {
+      const i = (y * width + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        let value = 0;
+        for (let level = 0; level < layers.length; level++) {
+          const { size, columns, grid } = layers[level];
+          const gx = Math.floor(x / size), gy = Math.floor(y / size);
+          const tx = x / size - gx, ty = y / size - gy;
+          const p = gy * columns + gx;
+          const top = grid[p][c] * (1 - tx) + grid[p + 1][c] * tx;
+          const bottom = grid[p + columns][c] * (1 - tx) + grid[p + columns + 1][c] * tx;
+          value += (top * (1 - ty) + bottom * ty) * weights[level];
+        }
+        image.data[i + c] = value * 255;
+      }
+    }
+  }
   return image;
 }
 
