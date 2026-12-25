@@ -1,0 +1,21 @@
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; src: url('fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2'); unicode-range: U+0100-02AF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; src: url('fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2'); unicode-range: U+0100-02AF; }
+
+:root {
+  --denim: #27406b;
+  --light-denim: #c9d6e8;
+  --thread: #ff5d73;
+  --green: #2e9e6b;
+  --white: #ffffff;
+  font-family: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--thread); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

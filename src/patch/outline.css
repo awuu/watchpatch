@@ -1,0 +1,7 @@
+html, body { height: 100%; overflow: hidden; background: transparent; }
+#seam { display: block; width: 100%; height: 100%; }
+/* Ciemny spód sprawia, że ścieg widać na każdym tle. */
+line { stroke-width: 3; stroke-linecap: round; stroke: var(--light-denim); transition: stroke 0.3s; }
+line.under { stroke: var(--denim); stroke-width: 6; }
+line.sewn { stroke: var(--thread); }
+.done line.sewn { stroke: var(--green); }

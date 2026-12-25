@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WatchPatch test page</title>
+  <link rel="stylesheet" href="bars.css">
+</head>
+<body>
+  <main>
+    <h1>Exporting holiday-video.mp4</h1>
+    <p id="note">Rendering frames</p>
+    <div id="holder"></div>
+    <form>
+      <label>Style <select id="style">
+        <option value="flat">Flat</option><option value="native">Browser default</option>
+        <option value="stripes">Moving stripes</option><option value="shine">Moving shine</option>
+        <option value="gradient">Gradient</option><option value="thin">Thin</option>
+        <option value="endless">Endless</option>
+      </select></label>
+      <label>Seconds <input id="seconds" type="number" min="5" max="7200" value="120"></label>
+      <label><input id="dark" type="checkbox"> Dark</label>
+      <button id="pause" type="button">Pause</button>
+      <button id="back" type="button">Go back 30%</button>
+      <button id="hide" type="button">Hide bar</button>
+      <button id="restart" type="button">Restart</button>
+    </form>
+  </main>
+  <script src="bars.js"></script>
+</body>
+</html>

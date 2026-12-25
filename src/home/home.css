@@ -1,0 +1,22 @@
+body { min-height: 100vh; display: flex; flex-direction: column; background: #f4f7fb; color: #1b2c4a; line-height: 1.4; user-select: none; }
+
+/* Nagłówek to łatka przyszyta do okna. */
+header { margin: 20px 20px 0; padding: 22px 24px; border-radius: 14px; background: var(--denim); color: var(--white); outline: 2px dashed var(--thread); outline-offset: -8px; }
+h1 { font-size: 28px; line-height: 1.1; }
+header p { margin-top: 8px; color: var(--light-denim); }
+#watch { margin-top: 16px; padding: 10px 22px; border: 0; border-radius: 10px; background: var(--white); color: var(--denim); font-size: 18px; font-weight: 700; cursor: pointer; }
+#watch:hover { background: var(--light-denim); }
+.keys { display: inline-block; margin-left: 12px; font-size: 14px; }
+kbd { font: inherit; font-weight: 700; color: var(--white); }
+
+main { flex: 1; padding: 20px 28px 8px; }
+h2 { font-size: 18px; margin-bottom: 6px; }
+label { display: flex; align-items: center; justify-content: space-between; min-height: 42px; }
+.help { margin-top: -4px; font-size: 13px; color: #51617d; }
+#shortcut, select { width: 190px; padding: 6px 10px; border: 1px solid #8a9bb8; border-radius: 8px; background: var(--white); color: inherit; }
+#shortcut { text-align: center; font-weight: 700; cursor: pointer; }
+input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--denim); }
+#error { padding: 8px 12px; border-left: 4px solid var(--thread); border-radius: 4px; background: #ffe9ec; }
+#error:empty { display: none; }
+
+footer { padding: 12px 28px 18px; font-size: 13px; color: #51617d; }

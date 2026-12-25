@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'">
+  <title>WatchPatch</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <header>
+    <h1 data-text="title"></h1>
+    <p data-text="lead"></p>
+    <button id="watch" type="button" data-text="watch"></button>
+    <p class="keys"><span data-text="press"></span> <kbd id="keys"></kbd></p>
+  </header>
+  <main>
+    <h2 data-text="settings"></h2>
+    <p id="error" role="alert"></p>
+    <label><span data-text="shortcut"></span><input id="shortcut" readonly aria-describedby="shortcut-help"></label>
+    <p id="shortcut-help" class="help" data-text="shortcutHelp"></p>
+    <label><span data-text="language"></span>
+      <select id="language"><option value="system" data-text="system"></option><option value="en">English</option><option value="pl">Polski</option></select>
+    </label>
+    <label><span data-text="sound"></span><input id="sound" type="checkbox"></label>
+    <label><span data-text="autostart"></span><input id="autostart" type="checkbox"></label>
+  </main>
+  <footer><p data-text="privacy"></p><p data-text="tray"></p></footer>
+  <script src="home.js"></script>
+</body>
+</html>

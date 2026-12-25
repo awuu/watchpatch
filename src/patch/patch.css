@@ -1,0 +1,35 @@
+html, body { height: 100%; overflow: hidden; background: transparent; user-select: none; }
+body { padding: 4px; }
+
+#patch {
+  height: 100%; padding: 12px 16px; border-radius: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--denim); color: var(--white);
+  -webkit-app-region: drag; /* miniaturkę można przeciągnąć za dowolne miejsce */
+}
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row:first-child { height: 40px; }
+
+#title { font-size: 18px; font-weight: 700; line-height: 1.15; }
+.big #title { font-size: 30px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Stała szerokość, żeby cyfry nie skakały przy zmianie. */
+#percent { min-width: 4ch; font-size: 20px; text-align: right; color: var(--light-denim); font-variant-numeric: tabular-nums; }
+
+#stitches { display: flex; gap: 5px; }
+#stitches i { flex: 1; height: 4px; border-radius: 2px; background: var(--light-denim); opacity: 0.45; transition: background 0.3s, opacity 0.3s; }
+#stitches i.sewn { background: var(--thread); opacity: 1; }
+.done #stitches i.sewn { background: var(--green); }
+
+#status { color: var(--light-denim); font-size: 15px; }
+.done #status::before { content: '✓ '; }
+.stuck #status::before, .vanished #status::before { content: '! '; font-weight: 700; }
+
+.actions { display: flex; gap: 8px; }
+button {
+  -webkit-app-region: no-drag; padding: 3px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--light-denim); background: transparent; color: var(--white); font-size: 14px;
+}
+button:hover { background: rgb(255 255 255 / 14%); }
+#again { background: var(--white); color: var(--denim); font-weight: 700; }
+#again:hover { background: var(--light-denim); }
