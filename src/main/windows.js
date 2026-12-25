@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const { BrowserWindow, nativeTheme } = require('electron');
+const { BrowserWindow, nativeTheme, screen } = require('electron');
 
 const ICON = path.join(__dirname, '../shared/icon.png');
 
@@ -68,11 +68,23 @@ function matchTitleBar(window) {
 
 function createHomeWindow() {
   return createWindow('home/home.html', {
-    width: 420, height: 716, useContentSize: true, resizable: false, maximizable: false, title: 'WatchPatch',
+    width: 400, height: 600, useContentSize: true, resizable: false, maximizable: false, title: 'WatchPatch',
     titleBarStyle: 'hidden', titleBarOverlay: titleBar(), backgroundColor: titleBar().color,
   });
 }
 
+// Okno ma wysokość swojej treści, ale nigdy większą niż ekran (wtedy się przewija).
+function fitHeight(window, wanted) {
+  const [width, height] = window.getContentSize();
+  const { workArea } = screen.getDisplayMatching(window.getBounds());
+  const fitted = Math.round(Math.min(Math.max(wanted, 300), workArea.height - 16));
+  if (fitted === height) return;
+  window.setContentSize(width, fitted);
+  const bounds = window.getBounds();
+  const lowest = workArea.y + workArea.height - bounds.height;
+  if (bounds.y > lowest) window.setPosition(bounds.x, Math.max(workArea.y, lowest));
+}
+
 module.exports = {
-  ICON, createSelectWindow, createPatchWindow, createOutlineWindow, createCaptureWindow, createHomeWindow, matchTitleBar,
+  ICON, createSelectWindow, createPatchWindow, createOutlineWindow, createCaptureWindow, createHomeWindow, matchTitleBar, fitHeight,
 };

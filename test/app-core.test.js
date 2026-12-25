@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { selectionToRegion, regionToPixels, placePatch, overlaps } = require('../src/core/geometry');
-const { TEXTS, pickLanguage, formatTime, describe, describeEvent } = require('../src/core/texts');
+const { TEXTS, LANGUAGES, pickLanguage, formatTime, describe, describeEvent } = require('../src/core/texts');
 const { clean, load, DEFAULTS } = require('../src/main/settings');
 
 const display = { x: 0, y: 0, width: 1536, height: 960 };
@@ -45,9 +45,9 @@ test('miniaturka nigdy nie zasłania paska i mieści się na ekranie', () => {
   }
 });
 
-test('teksty: oba języki mają te same klucze', () => {
+test('teksty: wszystkie języki mają te same klucze', () => {
   const keys = (object) => Object.entries(object).flatMap(([key, value]) => (typeof value === 'object' && !Array.isArray(value) ? keys(value).map((k) => `${key}.${k}`) : [key]));
-  assert.deepEqual(keys(TEXTS.en).sort(), keys(TEXTS.pl).sort());
+  for (const code of Object.keys(LANGUAGES)) assert.deepEqual(keys(TEXTS[code]).sort(), keys(TEXTS.en).sort(), code);
 });
 
 test('teksty: czas, stany i język systemu', () => {
@@ -55,6 +55,8 @@ test('teksty: czas, stany i język systemu', () => {
   assert.equal(formatTime(5400, TEXTS.en), '1 h 30 min');
   assert.equal(pickLanguage('system', 'pl-PL'), 'pl');
   assert.equal(pickLanguage('system', 'de'), 'en');
+  assert.equal(pickLanguage('', 'zh-CN'), 'zh');
+  assert.equal(pickLanguage('ru', 'pl'), 'ru');
   const view = { state: 'running', event: null, percent: 61.9, secondsLeft: 240, stoodFor: null, watchedFor: 100 };
   assert.equal(describe(view, 'pl').title, 'Około 4 min');
   assert.equal(describe(view, 'pl').percent, '62%');
@@ -64,7 +66,7 @@ test('teksty: czas, stany i język systemu', () => {
 });
 
 test('ustawienia: przepuszczamy tylko znane i poprawne pola', () => {
-  assert.deepEqual(clean({ shortcut: 'Ctrl+Shift+F9', sound: 'yes', evil: 1, language: 'pl' }), { shortcut: 'Ctrl+Shift+F9', language: 'pl' });
+  assert.deepEqual(clean({ shortcut: 'Win+Shift+F9', sound: 'yes', evil: 1, language: 'pl' }), { shortcut: 'Win+Shift+F9', language: 'pl' });
   for (const shortcut of ['P', 'Ctrl+', 'Ctrl+Delete', 'Ctrl+Alt+P; rm', 5]) assert.deepEqual(clean({ shortcut }), {});
   assert.deepEqual(clean(null), {});
   assert.deepEqual(load('nie-ma-takiego-pliku.json'), DEFAULTS);

@@ -10,6 +10,8 @@ const { app, BrowserWindow, desktopCapturer, screen } = require('electron');
 // Osobny folder ustawień, żeby test nie ruszał ustawień użytkownika.
 app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'watchpatch-test-')));
 
+fs.writeFileSync(path.join(app.getPath('userData'), 'settings.json'), JSON.stringify({ language: process.env.WATCHPATCH_LANGUAGE ?? 'pl' }));
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const windowOf = (page) => BrowserWindow.getAllWindows().find((window) => !window.isDestroyed() && window.webContents.getURL().includes(page));
 const run = (window, code) => window.webContents.executeJavaScript(code);

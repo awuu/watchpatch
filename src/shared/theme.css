@@ -1,5 +1,6 @@
 @font-face { font-family: Inter; font-weight: 100 900; src: url('fonts/inter-latin-opsz-normal.woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
 @font-face { font-family: Inter; font-weight: 100 900; src: url('fonts/inter-latin-ext-opsz-normal.woff2'); unicode-range: U+0100-02AF; }
+@font-face { font-family: Inter; font-weight: 100 900; src: url('fonts/inter-cyrillic-opsz-normal.woff2'); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
 
 :root {
   /* Kolory stanów, wspólne dla wszystkich okien. */
@@ -14,7 +15,7 @@
   --glass-edge: rgb(255 255 255 / 13%);
   --glass-soft: rgb(235 235 245 / 64%);
   --spring: cubic-bezier(0.3, 1.35, 0.5, 1);
-  font-family: Inter, 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+  font-family: Inter, 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', sans-serif; /* chińskie znaki z Windows, bo plik z krojem ważyłby kilka MB */
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }

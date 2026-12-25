@@ -11,7 +11,7 @@
     "test:cpu": "electron test/app/cpu.js",
     "errors": "node test/error-table.js",
     "preview": "node test/fixtures/preview.js",
-    "build": "electron-builder --win portable --publish never"
+    "build": "electron-builder --win --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -33,11 +33,19 @@
     ],
     "electronLanguages": [
       "en-US",
-      "pl"
+      "pl",
+      "zh-CN",
+      "ru"
     ],
     "win": {
       "icon": "src/shared/icon.png",
       "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
         {
           "target": "portable",
           "arch": [
@@ -46,9 +54,28 @@
         }
       ]
     },
+    "nsis": {
+      "artifactName": "WatchPatch-Setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "displayLanguageSelector": true,
+      "installerLanguages": [
+        "en_US",
+        "pl_PL",
+        "zh_CN",
+        "ru_RU"
+      ],
+      "shortcutName": "WatchPatch",
+      "include": "build/installer.nsh"
+    },
     "portable": {
-      "artifactName": "WatchPatch.exe"
+      "artifactName": "WatchPatch.exe",
+      "unpackDirName": "WatchPatch"
     },
     "compression": "normal"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
   }
 }
