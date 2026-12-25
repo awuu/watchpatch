@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const { BrowserWindow } = require('electron');
+const { BrowserWindow, nativeTheme } = require('electron');
 
 const ICON = path.join(__dirname, '../shared/icon.png');
 
@@ -42,7 +42,7 @@ function createPatchWindow(bounds) {
   return window;
 }
 
-// Ścieg wokół obserwowanego obszaru. Kliknięcia przechodzą przez niego na wylot.
+// Ramka wokół obserwowanego obszaru. Kliknięcia przechodzą przez niego na wylot.
 function createOutlineWindow(bounds) {
   const window = createWindow('patch/outline.html', { ...OVERLAY, ...bounds, focusable: false, movable: false });
   window.setAlwaysOnTop(true, 'screen-saver');
@@ -56,11 +56,23 @@ function createCaptureWindow() {
   return createWindow('capture/capture.html', { width: 100, height: 100, skipTaskbar: true });
 }
 
+// Pasek tytułu jest częścią okna, więc przyciski Windows muszą mieć jego kolory.
+const titleBar = () => (nativeTheme.shouldUseDarkColors
+  ? { color: '#000000', symbolColor: '#ffffff', height: 40 }
+  : { color: '#f2f2f7', symbolColor: '#000000', height: 40 });
+
+function matchTitleBar(window) {
+  window.setTitleBarOverlay(titleBar());
+  window.setBackgroundColor(titleBar().color);
+}
+
 function createHomeWindow() {
   return createWindow('home/home.html', {
-    width: 460, height: 640, useContentSize: true, resizable: false, maximizable: false,
-    title: 'WatchPatch', backgroundColor: '#f4f7fb',
+    width: 420, height: 716, useContentSize: true, resizable: false, maximizable: false, title: 'WatchPatch',
+    titleBarStyle: 'hidden', titleBarOverlay: titleBar(), backgroundColor: titleBar().color,
   });
 }
 
-module.exports = { ICON, createSelectWindow, createPatchWindow, createOutlineWindow, createCaptureWindow, createHomeWindow };
+module.exports = {
+  ICON, createSelectWindow, createPatchWindow, createOutlineWindow, createCaptureWindow, createHomeWindow, matchTitleBar,
+};

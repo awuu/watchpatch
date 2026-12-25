@@ -1,21 +1,35 @@
-@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
-@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; src: url('fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2'); unicode-range: U+0100-02AF; }
-@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
-@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; src: url('fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2'); unicode-range: U+0100-02AF; }
+@font-face { font-family: Inter; font-weight: 100 900; src: url('fonts/inter-latin-opsz-normal.woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
+@font-face { font-family: Inter; font-weight: 100 900; src: url('fonts/inter-latin-ext-opsz-normal.woff2'); unicode-range: U+0100-02AF; }
 
 :root {
-  --denim: #27406b;
-  --light-denim: #c9d6e8;
-  --thread: #ff5d73;
-  --green: #2e9e6b;
-  --white: #ffffff;
-  font-family: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  /* Kolory stanów, wspólne dla wszystkich okien. */
+  --blue: #0a84ff;
+  --sky: #64d2ff;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --red: #ff6961;
+  --grey: #8e8e93;
+  /* Czerń miniaturki i podpowiedzi. */
+  --glass: #17171a;
+  --glass-edge: rgb(255 255 255 / 13%);
+  --glass-soft: rgb(235 235 245 / 64%);
+  --spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+  font-family: Inter, 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 * { box-sizing: border-box; margin: 0; }
-button, input, select { font: inherit; }
-:focus-visible { outline: 3px solid var(--thread); outline-offset: 2px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* Kolor stanu: jedna zmienna, z której korzysta pierścień, ramka i przyciski. */
+body { --state: var(--grey); }
+body.running { --state: var(--blue); }
+body.stuck, body.vanished { --state: var(--orange); }
+body.unseen { --state: var(--red); }
+body.done { --state: var(--green); }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

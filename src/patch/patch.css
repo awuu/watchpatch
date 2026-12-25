@@ -1,35 +1,51 @@
 html, body { height: 100%; overflow: hidden; background: transparent; user-select: none; }
-body { padding: 4px; }
+body { padding: 6px 12px 16px; }
 
+/* Szerokość dopasowuje się do tekstu. */
 #patch {
-  height: 100%; padding: 12px 16px; border-radius: 12px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  background: var(--denim); color: var(--white);
+  width: fit-content; height: 52px; padding: 0 11px 0 8px; border-radius: 26px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--glass); color: #fff;
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 4px 11px rgb(0 0 0 / 26%);
   -webkit-app-region: drag; /* miniaturkę można przeciągnąć za dowolne miejsce */
+  animation: appear 0.45s var(--spring);
 }
+@keyframes appear { from { opacity: 0; transform: scale(0.8); } }
 
-.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.row:first-child { height: 40px; }
+/* --- Pierścień postępu --- */
+#ring { position: relative; flex: none; width: 36px; height: 36px; }
+#ring svg { display: block; fill: none; stroke-linecap: round; }
+#ring circle { stroke-width: 7.5; transform: rotate(-90deg); transform-origin: center; }
+.track { stroke: rgb(235 235 245 / 16%); }
+.value { stroke: var(--state); stroke-dasharray: 0 100; transition: stroke-dasharray 0.9s ease-out, stroke 0.4s; }
+.running .value { stroke: url('#blue'); }
+.from { stop-color: var(--sky); }
+.to { stop-color: var(--blue); }
+.empty .value { opacity: 0; } /* okrągły koniec linii zostawiałby kropkę przy 0% */
 
-#title { font-size: 18px; font-weight: 700; line-height: 1.15; }
-.big #title { font-size: 30px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-/* Stała szerokość, żeby cyfry nie skakały przy zmianie. */
-#percent { min-width: 4ch; font-size: 20px; text-align: right; color: var(--light-denim); font-variant-numeric: tabular-nums; }
+.searching .value { opacity: 1; stroke-dasharray: 26 100; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(270deg); } }
 
-#stitches { display: flex; gap: 5px; }
-#stitches i { flex: 1; height: 4px; border-radius: 2px; background: var(--light-denim); opacity: 0.45; transition: background 0.3s, opacity 0.3s; }
-#stitches i.sewn { background: var(--thread); opacity: 1; }
-.done #stitches i.sewn { background: var(--green); }
+.check, .mark { stroke-width: 6.5; stroke-linejoin: round; stroke: var(--state); opacity: 0; }
+.check { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.done .check { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s 0.25s ease-out; }
+.vanished .mark, .unseen .mark, .endless .mark, .stuck .mark { opacity: 1; }
 
-#status { color: var(--light-denim); font-size: 15px; }
-.done #status::before { content: '✓ '; }
-.stuck #status::before, .vanished #status::before { content: '! '; font-weight: 700; }
+/* --- Tekst --- */
+#text { white-space: nowrap; line-height: 1.22; }
+#title { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#details { font-size: 12px; font-weight: 500; color: var(--glass-soft); font-variant-numeric: tabular-nums; }
+.stuck #status, .done #status { color: var(--state); }
 
-.actions { display: flex; gap: 8px; }
-button {
-  -webkit-app-region: no-drag; padding: 3px 12px; border-radius: 8px; cursor: pointer;
-  border: 1px solid var(--light-denim); background: transparent; color: var(--white); font-size: 14px;
+/* --- Przyciski --- */
+button { -webkit-app-region: no-drag; border: 0; background: none; cursor: pointer; }
+#again { display: block; padding: 0; border-radius: 4px; font-size: 12px; font-weight: 600; color: #4da3ff; }
+#again[hidden] { display: none; }
+#again:hover { color: var(--sky); }
+#stop {
+  flex: none; width: 26px; height: 26px; margin-left: 4px; padding: 0; border-radius: 50%;
+  background: rgb(235 235 245 / 15%); transition: background 0.2s, transform 0.2s var(--spring);
 }
-button:hover { background: rgb(255 255 255 / 14%); }
-#again { background: var(--white); color: var(--denim); font-weight: 700; }
-#again:hover { background: var(--light-denim); }
+#stop:hover { background: rgb(235 235 245 / 28%); }
+#stop:active { transform: scale(0.9); }
+#stop svg { display: block; width: 15px; margin: auto; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; }

@@ -1,5 +1,17 @@
 :root { --page: #f3f4f6; --card: #ffffff; --ink: #1d2530; --track: #dde1e7; --fill: #1f7a5a; }
 .dark { --page: #14171c; --card: #20252d; --ink: #e8ebf0; --track: #3b424d; --fill: #6cc7ff; color-scheme: dark; }
+.clean form { display: none; }
+body.clean { background: var(--card); }
+.clean main { width: 100%; box-sizing: border-box; padding: 18px 24px 6px; }
+.clean h1 { font-size: 15px; }
+.clean p { margin: 2px 0 0; font-size: 13px; }
+.clean #holder { margin: 10px 0 14px; }
+
+/* Tło do zdjęć w README. */
+body.scene { background: radial-gradient(70% 100% at 100% 0%, #ffd29b, transparent 65%), radial-gradient(70% 110% at 0% 100%, #2a62c9, transparent 65%), linear-gradient(120deg, #69b1f5, #f7a58b); }
+.dark.scene { background: radial-gradient(70% 100% at 100% 0%, #7a3b2e, transparent 65%), radial-gradient(70% 110% at 0% 100%, #0b2a66, transparent 65%), linear-gradient(120deg, #17324f, #3a2233); }
+.scene main { width: 500px; margin-bottom: 64px; padding: 22px 28px 14px; border-radius: 18px; box-shadow: 0 14px 40px rgb(0 0 0 / 22%); }
+
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--ink); font: 16px 'Segoe UI', sans-serif; }
 main { width: 560px; padding: 28px 32px; border-radius: 12px; background: var(--card); }
 h1 { margin: 0; font-size: 20px; }

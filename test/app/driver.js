@@ -27,11 +27,11 @@ async function until(check, timeout, what) {
 async function openPage(query, bounds = {}) {
   const area = screen.getPrimaryDisplay().workArea;
   const window = new BrowserWindow({
-    width: 700, height: 420, x: area.x + 60, y: area.y + 60, alwaysOnTop: true, useContentSize: true, ...bounds,
+    width: 420, height: 112, x: area.x + 40, y: area.y + 120, frame: false, alwaysOnTop: true, useContentSize: true, ...bounds,
   });
   window.setAlwaysOnTop(true, 'screen-saver'); // nad oknami pełnoekranowymi
   window.setMenu(null);
-  await window.loadFile(path.join(__dirname, '../page/bars.html'), { query });
+  await window.loadFile(path.join(__dirname, '../page/bars.html'), { query: { clean: 1, ...query } });
   await sleep(400);
   return window;
 }
@@ -68,7 +68,7 @@ async function select(rect, { margin = 6, beforeRelease = async () => {} } = {})
 async function readPatch() {
   const patch = windowOf('patch.html');
   if (!patch || patch.webContents.isLoading()) return null;
-  return run(patch, `({ state: document.body.className.split(' ')[0], title: document.getElementById('title').textContent, percent: parseInt(document.getElementById('percent').textContent) })`);
+  return run(patch, `({ state: document.body.className.split(' ')[0], title: document.getElementById('title').textContent, percent: parseInt(document.getElementById('percent').textContent.replace(/[^0-9]/g, '')) })`);
 }
 
 const untilState = (state, timeout) => until(async () => { const view = await readPatch(); return view?.state === state && view; }, timeout, `stan ${state}`);

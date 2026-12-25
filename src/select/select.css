@@ -1,26 +1,31 @@
 html, body { height: 100%; overflow: hidden; cursor: crosshair; user-select: none; }
-body { background: rgb(15 25 45 / 45%); }
+body { background: rgb(0 0 0 / 42%); }
 /* Gdy jest ramka, ciemne jest wszystko poza nią. */
 body.selecting { background: transparent; }
 
-#box {
-  position: absolute;
-  border: 2px dashed var(--thread);
-  border-radius: 3px;
-  box-shadow: 0 0 0 100vmax rgb(15 25 45 / 45%);
+#box { position: absolute; border-radius: 10px; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 70%), 0 0 0 100vmax rgb(0 0 0 / 42%); }
+/* Białe narożniki, jak przy kadrowaniu zdjęcia w telefonie. */
+#box::before {
+  --corner: 14px;
+  content: ''; position: absolute; inset: -4px; border: 4px solid #fff; border-radius: 13px;
+  clip-path: polygon(
+    0 0, var(--corner) 0, var(--corner) 100%, calc(100% - var(--corner)) 100%, calc(100% - var(--corner)) 0,
+    100% 0, 100% 100%, 0 100%);
 }
 
+#size, #hint { background: var(--glass); color: #fff; box-shadow: inset 0 0 0 1px var(--glass-edge), 0 8px 24px rgb(0 0 0 / 30%); }
 #size {
-  position: absolute; top: 100%; right: 0; margin-top: 8px; padding: 2px 8px;
-  border-radius: 6px; background: var(--denim); color: var(--white);
-  font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+  padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-
 #hint {
-  position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
-  max-width: 90vw; padding: 14px 22px; border-radius: 12px;
-  background: var(--denim); color: var(--white); text-align: center; pointer-events: none;
+  position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+  max-width: 92vw; padding: 14px 28px 15px; border-radius: 30px; text-align: center; pointer-events: none;
+  animation: drop 0.45s var(--spring);
 }
-#hint strong { display: block; font-size: 20px; }
-#hint span { color: var(--light-denim); font-size: 14px; }
-#hint.problem { box-shadow: 0 0 0 3px var(--thread); }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -24px) scale(0.92); } }
+#hint strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+#hint span { display: block; margin-top: 3px; color: var(--glass-soft); font-size: 13px; }
+#hint.problem strong { color: var(--orange); }
+#hint.problem { animation: shake 0.35s; }
+@keyframes shake { 25% { transform: translateX(calc(-50% - 8px)); } 75% { transform: translateX(calc(-50% + 8px)); } }

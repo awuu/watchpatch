@@ -9,7 +9,7 @@ const { TEXTS, pickLanguage, formatTime, describe, describeEvent } = require('..
 const { clean, load, DEFAULTS } = require('../src/main/settings');
 
 const display = { x: 0, y: 0, width: 1536, height: 960 };
-const patch = { width: 340, height: 128 };
+const patch = { width: 290, height: 74 };
 
 test('współrzędne: skala 100%, 125% i 150%', () => {
   const region = { x: 100, y: 200, width: 300, height: 20 };
@@ -39,7 +39,7 @@ test('miniaturka nigdy nie zasłania paska i mieści się na ekranie', () => {
       for (const wanted of [null, { x: x + 20, y: y - 30 }]) {
         const place = placePatch(patch, region, display, wanted);
         assert.ok(!overlaps(place, region), `${x},${y}`);
-        assert.ok(place.x >= 0 && place.y >= 0 && place.x + 340 <= 1536 && place.y + 128 <= 960);
+        assert.ok(place.x >= 0 && place.y >= 0 && place.x + 290 <= 1536 && place.y + 74 <= 960);
       }
     }
   }
@@ -56,7 +56,7 @@ test('teksty: czas, stany i język systemu', () => {
   assert.equal(pickLanguage('system', 'pl-PL'), 'pl');
   assert.equal(pickLanguage('system', 'de'), 'en');
   const view = { state: 'running', event: null, percent: 61.9, secondsLeft: 240, stoodFor: null, watchedFor: 100 };
-  assert.equal(describe(view, 'pl').title, 'około 4 min');
+  assert.equal(describe(view, 'pl').title, 'Około 4 min');
   assert.equal(describe(view, 'pl').percent, '62%');
   assert.equal(describe({ ...view, state: 'vanished', percent: 97.1 }, 'pl').title, 'Pasek zniknął na 97%');
   assert.equal(describe({ ...view, state: 'running', percent: 99.8 }, 'pl').percent, '99%');

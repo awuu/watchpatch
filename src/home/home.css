@@ -1,22 +1,64 @@
-body { min-height: 100vh; display: flex; flex-direction: column; background: #f4f7fb; color: #1b2c4a; line-height: 1.4; user-select: none; }
+:root { color-scheme: light dark; --page: #f2f2f7; --card: #fff; --ink: #000; --soft: #636368; --line: rgb(60 60 67 / 16%); --field: rgb(118 118 128 / 12%); --off: #d5d5da; --action: #0071e3; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #000; --card: #1c1c1e; --ink: #fff; --soft: #98989f; --line: rgb(84 84 88 / 60%); --field: rgb(118 118 128 / 26%); --off: #48484a; }
+}
 
-/* Nagłówek to łatka przyszyta do okna. */
-header { margin: 20px 20px 0; padding: 22px 24px; border-radius: 14px; background: var(--denim); color: var(--white); outline: 2px dashed var(--thread); outline-offset: -8px; }
-h1 { font-size: 28px; line-height: 1.1; }
-header p { margin-top: 8px; color: var(--light-denim); }
-#watch { margin-top: 16px; padding: 10px 22px; border: 0; border-radius: 10px; background: var(--white); color: var(--denim); font-size: 18px; font-weight: 700; cursor: pointer; }
-#watch:hover { background: var(--light-denim); }
-.keys { display: inline-block; margin-left: 12px; font-size: 14px; }
-kbd { font: inherit; font-weight: 700; color: var(--white); }
+body { height: 100vh; padding: 40px 20px 0; background: var(--page); color: var(--ink); font-size: 15px; letter-spacing: -0.01em; line-height: 1.38; user-select: none; }
+#titlebar { position: fixed; inset: 0 0 auto; height: 40px; padding-left: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; -webkit-app-region: drag; }
+#titlebar img { width: 18px; }
 
-main { flex: 1; padding: 20px 28px 8px; }
-h2 { font-size: 18px; margin-bottom: 6px; }
-label { display: flex; align-items: center; justify-content: space-between; min-height: 42px; }
-.help { margin-top: -4px; font-size: 13px; color: #51617d; }
-#shortcut, select { width: 190px; padding: 6px 10px; border: 1px solid #8a9bb8; border-radius: 8px; background: var(--white); color: inherit; }
-#shortcut { text-align: center; font-weight: 700; cursor: pointer; }
-input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--denim); }
-#error { padding: 8px 12px; border-left: 4px solid var(--thread); border-radius: 4px; background: #ffe9ec; }
+/* --- Góra: miniaturka na tapecie --- */
+header { text-align: center; }
+#scene {
+  height: 152px; margin-top: 4px; border-radius: 28px; display: grid; place-items: center;
+  background:
+    radial-gradient(90% 120% at 100% 0%, #ffd29b 0%, transparent 60%),
+    radial-gradient(80% 130% at 0% 100%, #0b3fae 0%, transparent 62%),
+    radial-gradient(70% 110% at 70% 100%, #ff7a59 0%, transparent 65%),
+    linear-gradient(120deg, #3f9bf5, #f7a58b);
+}
+#pill {
+  width: 232px; height: 80px; padding: 11px; border-radius: 40px; display: flex; align-items: center; gap: 13px; text-align: left;
+  background: var(--glass); color: #fff; box-shadow: inset 0 0 0 1px var(--glass-edge), 0 14px 32px rgb(20 10 40 / 32%);
+}
+#pill svg { width: 58px; fill: none; stroke-width: 6; stroke-linecap: round; transform: rotate(-90deg); }
+#pill .track { stroke: rgb(235 235 245 / 16%); }
+#pill .value { stroke: var(--sky); stroke-dasharray: 62 100; animation: fill 1.4s 0.2s ease-out backwards; }
+@keyframes fill { from { stroke-dasharray: 0 100; } }
+#pill b { display: block; font-size: 22px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.15; }
+#pill span { font-size: 13px; font-weight: 500; color: var(--glass-soft); }
+
+h1 { margin-top: 20px; font-size: 28px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+header p { max-width: 340px; margin: 8px auto 0; color: var(--soft); text-wrap: balance; }
+#watch {
+  width: 100%; height: 52px; margin-top: 18px; border: 0; border-radius: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--action); color: #fff; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; transition: transform 0.25s var(--spring), filter 0.2s;
+}
+#watch:hover { filter: brightness(1.1); }
+#watch:active { transform: scale(0.97); }
+kbd { padding: 3px 9px; border-radius: 8px; background: rgb(255 255 255 / 20%); font: inherit; font-size: 13px; }
+
+/* --- Ustawienia: lista jak w telefonie --- */
+.card { margin-top: 18px; padding-left: 16px; border-radius: 20px; background: var(--card); }
+label { min-height: 48px; padding: 6px 14px 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+label + label { border-top: 1px solid var(--line); }
+small { display: block; font-size: 12px; color: var(--soft); }
+#shortcut, select { padding: 6px 12px; border: 0; border-radius: 10px; background: var(--field); font-weight: 550; cursor: pointer; }
+#shortcut { width: 132px; text-align: center; }
+option { background: var(--card); }
+
+input[role='switch'] {
+  appearance: none; position: relative; width: 50px; height: 30px; border-radius: 15px;
+  background: var(--off); cursor: pointer; transition: background 0.25s;
+}
+input[role='switch']::before {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / 22%); transition: transform 0.3s var(--spring);
+}
+input[role='switch']:checked { background: #34c759; }
+input[role='switch']:checked::before { transform: translateX(20px); }
+
+#error { margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: rgb(255 159 10 / 20%); font-size: 13px; font-weight: 500; }
 #error:empty { display: none; }
-
-footer { padding: 12px 28px 18px; font-size: 13px; color: #51617d; }
+footer { padding: 12px 16px; font-size: 12px; color: var(--soft); }

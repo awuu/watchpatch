@@ -1,9 +1,7 @@
 'use strict';
 
-const STITCHES = 24;
 const get = (id) => document.getElementById(id);
-
-get('stitches').append(...Array.from({ length: STITCHES }, () => document.createElement('i')));
+const ring = document.querySelector('.value');
 
 // Zmieniamy napis tylko wtedy, gdy jest inny. Inaczej czytnik ekranu
 // powtarzałby go co sekundę.
@@ -13,14 +11,17 @@ function setText(element, text) {
 
 window.watchpatch.onData((data) => {
   document.documentElement.lang = data.language;
-  document.body.className = `${data.state}${data.big ? ' big' : ''}`;
+  document.body.className = `${data.state}${data.progress === 0 ? ' empty' : ''}`;
   setText(get('title'), data.title);
-  setText(get('percent'), data.percent);
+  setText(get('percent'), data.percent && ` · ${data.percent}`);
   setText(get('status'), data.status);
-  setText(get('stop'), data.stop);
   setText(get('again'), data.again);
   get('again').hidden = !data.again;
-  [...get('stitches').children].forEach((stitch, i) => stitch.classList.toggle('sewn', i < Math.floor(data.progress * STITCHES + 0.01)));
+  get('details').hidden = Boolean(data.again); // w tych stanach ważniejsze jest, co zrobić
+  get('stop').title = data.stop;
+  get('stop').setAttribute('aria-label', data.stop);
+  // Podczas szukania pierścień się kręci i długość ustala CSS.
+  ring.style.strokeDasharray = data.state === 'searching' ? '' : `${data.progress * 100} 100`;
 });
 
 get('stop').addEventListener('click', () => window.watchpatch.send('stop'));

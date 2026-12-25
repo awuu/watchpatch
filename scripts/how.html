@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Inter; font-weight: 100 900; src: url('../src/shared/fonts/inter-latin-opsz-normal.woff2'); }
+  body { margin: 0; padding: 36px 40px; width: 1000px; box-sizing: border-box; background: #f2f2f7; color: #1c1c1e; font: 16px/1.42 Inter; }
+  .step { display: grid; grid-template-columns: 400px 1fr; gap: 32px; align-items: center; padding: 16px 0; }
+  .step + .step { border-top: 1px solid #dcdce1; }
+  b { display: block; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 2px; }
+  svg { display: block; background: #fff; border-radius: 18px; }
+</style>
+<div class="step">
+  <svg width="400" height="84"><rect width="400" height="84" fill="#cfe6ff"/><rect x="40" y="30" width="320" height="24" rx="12" fill="#e2e2e8"/><path d="M52 30h146v24H52a12 12 0 0 1 0-24" fill="#0a84ff"/></svg>
+  <div><b>1. Flood the background</b>Starting from the edges of your selection, like the bucket in Paint. What stays dry is an object, and a long, flat one may be a bar.</div>
+</div>
+<div class="step">
+  <svg width="400" height="84"><rect x="40" y="18" width="320" height="48" fill="#e2e2e8"/><rect x="40" y="18" width="158" height="48" fill="#0a84ff"/>
+    <g stroke="#1c1c1e" stroke-width="2"><path d="M352 26H204M352 38H204M352 50H204M352 60H204"/></g><g fill="#1c1c1e"><path d="M198 26l9-4v8zM198 38l9-4v8zM198 50l9-4v8zM198 60l9-4v8z"/></g></svg>
+  <div><b>2. Walk each row from the right</b>The end of the bar shows the colour of the empty part. The walk stops where that colour changes, so stripes, gradients and shine inside the filled part don’t matter.</div>
+</div>
+<div class="step">
+  <svg width="400" height="84"><rect x="40" y="18" width="320" height="48" fill="#e2e2e8"/><rect x="40" y="18" width="158" height="48" fill="#0a84ff"/><path d="M198 8v68" stroke="#ff375f" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round"/>
+    <path d="M250 42h40" stroke="#1c1c1e" stroke-width="6"/></svg>
+  <div><b>3. Let the rows vote</b>Most rows must stop at the same place. A label on the bar only misleads a few of them. In a photo or in text the rows disagree, so the answer is “I can’t tell”.</div>
+</div>
+<div class="step">
+  <svg width="400" height="84" font-family="Inter" font-size="15" fill="#1c1c1e"><path d="M30 68L360 14" stroke="#e2e2e8" stroke-width="8"/><g fill="#1c1c1e"><circle cx="50" cy="64" r="5"/><circle cx="90" cy="58" r="5"/><circle cx="130" cy="52" r="5"/><circle cx="210" cy="38" r="5"/><circle cx="250" cy="32" r="5"/><circle cx="290" cy="25" r="5"/></g><circle cx="170" cy="20" r="5" fill="#ff375f"/></svg>
+  <div><b>4. Take the median speed</b>Every pair of readings gives a speed, and the middle one wins. One jump or a short pause doesn’t move it.</div>
+</div>

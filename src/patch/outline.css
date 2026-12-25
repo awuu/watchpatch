@@ -1,7 +1,6 @@
 html, body { height: 100%; overflow: hidden; background: transparent; }
-#seam { display: block; width: 100%; height: 100%; }
-/* Ciemny spód sprawia, że ścieg widać na każdym tle. */
-line { stroke-width: 3; stroke-linecap: round; stroke: var(--light-denim); transition: stroke 0.3s; }
-line.under { stroke: var(--denim); stroke-width: 6; }
-line.sewn { stroke: var(--thread); }
-.done line.sewn { stroke: var(--green); }
+#frame { display: block; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+/* Szarość z połową krycia widać i na białym, i na czarnym tle. */
+.track { stroke: rgb(142 142 147 / 32%); stroke-width: 2; }
+.value { stroke: var(--state); stroke-width: 2.5; stroke-dasharray: 0 100; transition: stroke-dasharray 0.9s ease-out, stroke 0.4s; }
+.empty .value { opacity: 0; }

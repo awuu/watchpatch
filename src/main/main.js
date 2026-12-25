@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const { app, globalShortcut, ipcMain, Menu, nativeImage, Notification, screen, session, Tray } = require('electron');
+const { app, globalShortcut, ipcMain, Menu, nativeImage, nativeTheme, Notification, screen, session, Tray } = require('electron');
 const { createBarReader } = require('../core/bar');
 const { createWatcher } = require('../core/state');
 const { expand, placePatch, selectionToRegion } = require('../core/geometry');
@@ -11,8 +11,8 @@ const settingsStore = require('./settings');
 const windows = require('./windows');
 
 const READ_EVERY = 1000;
-const PATCH_SIZE = { width: 340, height: 128 };
-const OUTLINE_MARGIN = 9;
+const PATCH_SIZE = { width: 290, height: 74 }; // razem z miejscem na cień
+const OUTLINE_MARGIN = 5;
 
 let tray = null;
 let homeWindow = null;
@@ -240,6 +240,7 @@ function start() {
   registerShortcut();
   updateTray();
   ipcMain.on('action', handleAction);
+  nativeTheme.on('updated', () => { if (homeWindow) windows.matchTitleBar(homeWindow); });
   if (!process.argv.includes('--hidden') || !shortcutWorks) showHome();
 }
 

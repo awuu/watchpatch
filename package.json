@@ -1,6 +1,6 @@
 {
   "name": "watchpatch",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Adds a time estimate to any progress bar on your screen, and tells you when it finishes or gets stuck.",
   "main": "src/main/main.js",
@@ -10,10 +10,45 @@
     "test:app": "electron test/app/e2e.js",
     "test:cpu": "electron test/app/cpu.js",
     "errors": "node test/error-table.js",
-    "preview": "node test/fixtures/preview.js"
+    "preview": "node test/fixtures/preview.js",
+    "build": "electron-builder --win portable --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "author": "awuu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awuu/watchpatch.git"
+  },
+  "build": {
+    "appId": "com.awuu.watchpatch",
+    "productName": "WatchPatch",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "pl"
+    ],
+    "win": {
+      "icon": "src/shared/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "WatchPatch.exe"
+    },
+    "compression": "normal"
   }
 }

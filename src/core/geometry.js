@@ -48,8 +48,8 @@ function regionToPixels(region, display, image) {
 // Szuka miejsca dla miniaturki: pod paskiem, nad nim, a potem z boków.
 // `wanted` to miejsce, w które przeciągnął ją użytkownik.
 function placePatch(size, region, workArea, wanted = null) {
-  const gap = 16;
-  const keep = expand(region, 10); // razem ze ściegiem
+  const gap = 8;
+  const keep = expand(region, 6); // razem z ramką
   const fit = ({ x, y }) => ({
     ...size,
     x: Math.round(Math.min(Math.max(x, workArea.x), workArea.x + workArea.width - size.width)),
