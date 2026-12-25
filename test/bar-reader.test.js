@@ -26,6 +26,17 @@ for (const kind of ['jasny motyw', 'gradient poziomy', 'połysk', 'ukośne pasy'
   });
 }
 
+test('powolna końcówka: pasek nie ginie między 94% a 100%', () => {
+  for (const kind of ['jasny motyw', 'zaokrąglony tor', 'ramka i zaokrąglenie', 'cienki tor (Windows 11)', 'skala 125%']) {
+    const percents = Array.from({ length: 61 }, (_, i) => 94 + i / 10);
+    const results = readAll(createBarReader(), percents.map((percent) => makeBar(kind, percent)));
+    results.slice(2).forEach((result, i) => {
+      assert.equal(result.kind, 'bar', `${kind}: ${percents[i + 2].toFixed(1)}%`);
+      assert.ok(Math.abs(result.percent - percents[i + 2]) <= 1.5, `${kind}: ${result.percent} zamiast ${percents[i + 2]}`);
+    });
+  }
+});
+
 test('połysk jadący po stojącym pasku nie zmienia procentu', () => {
   const images = Array.from({ length: 21 }, (_, i) => drawBar({ percent: 40, shine: i / 20 }));
   for (const result of readAll(createBarReader(), images).slice(2)) {

@@ -31,7 +31,7 @@ const TEXTS = {
     home: {
       headline: 'Know when it’s done', lead: 'Select a progress bar in any program. You’ll see how long is left, and hear when it finishes or gets stuck.', example: 'About 4 min', exampleStatus: 'In progress',
       tray: 'Close this window and WatchPatch stays by the clock.', noTray: 'Closing this window quits WatchPatch.',
-      settings: 'Settings', shortcut: 'Shortcut', shortcutHelp: 'Click it, then press new keys',
+      author: 'Made by', settings: 'Settings', shortcut: 'Shortcut', shortcutHelp: 'Click it, then press new keys',
       sound: 'Notification sound', autostart: 'Start with Windows', language: 'Language', system: 'Same as Windows',
       privacy: 'The image stays in memory. Nothing is saved or sent.',
       background: 'Keep running in the background', backgroundHelp: 'The shortcut works at any time',
@@ -71,7 +71,7 @@ const TEXTS = {
     home: {
       headline: 'Wiesz, kiedy koniec', lead: 'Zaznacz pasek postępu w dowolnym programie. Zobaczysz, ile zostało, i dostaniesz znać, gdy się skończy albo utknie.', example: 'Około 4 min', exampleStatus: 'W toku',
       tray: 'Po zamknięciu okna WatchPatch zostaje obok zegara.', noTray: 'Zamknięcie tego okna kończy WatchPatch.',
-      settings: 'Ustawienia', shortcut: 'Skrót', shortcutHelp: 'Kliknij i naciśnij nowe klawisze',
+      author: 'Autor:', settings: 'Ustawienia', shortcut: 'Skrót', shortcutHelp: 'Kliknij i naciśnij nowe klawisze',
       sound: 'Dźwięk powiadomień', autostart: 'Start razem z Windows', language: 'Język', system: 'Taki jak w Windows',
       privacy: 'Obraz jest tylko w pamięci. Nic nie jest zapisywane ani wysyłane.',
       background: 'Działaj w tle', backgroundHelp: 'Skrót działa w każdej chwili',
@@ -111,7 +111,7 @@ const TEXTS = {
     home: {
       headline: '何时完成，一目了然', lead: '在任意程序中框选进度条，即可看到剩余时间，并在完成或卡住时收到通知。', example: '大约 4 分钟', exampleStatus: '进行中',
       tray: '关闭此窗口后，WatchPatch 会留在时钟旁边。', noTray: '关闭此窗口将退出 WatchPatch。',
-      settings: '设置', shortcut: '快捷键', shortcutHelp: '点击后按下新的按键',
+      author: '作者：', settings: '设置', shortcut: '快捷键', shortcutHelp: '点击后按下新的按键',
       sound: '通知声音', autostart: '随 Windows 启动', language: '语言', system: '跟随 Windows',
       privacy: '画面只保存在内存中，不会保存或发送。',
       background: '在后台运行', backgroundHelp: '快捷键随时可用',
@@ -151,7 +151,7 @@ const TEXTS = {
     home: {
       headline: 'Вы узнаете, когда готово', lead: 'Выделите полосу прогресса в любой программе. Вы увидите, сколько осталось, и узнаете, если она дойдёт до конца или зависнет.', example: 'Около 4 мин', exampleStatus: 'Выполняется',
       tray: 'Закройте окно, и WatchPatch останется возле часов.', noTray: 'Если закрыть это окно, WatchPatch завершит работу.',
-      settings: 'Настройки', shortcut: 'Сочетание клавиш', shortcutHelp: 'Нажмите сюда, затем новые клавиши',
+      author: 'Автор:', settings: 'Настройки', shortcut: 'Сочетание клавиш', shortcutHelp: 'Нажмите сюда, затем новые клавиши',
       sound: 'Звук уведомлений', autostart: 'Запуск вместе с Windows', language: 'Язык', system: 'Как в Windows',
       privacy: 'Изображение хранится только в памяти. Ничего не сохраняется и не отправляется.',
       background: 'Работать в фоне', backgroundHelp: 'Сочетание работает в любой момент',

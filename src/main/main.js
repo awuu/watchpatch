@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const { app, globalShortcut, ipcMain, Menu, nativeImage, nativeTheme, Notification, screen, session, Tray } = require('electron');
+const { app, globalShortcut, ipcMain, Menu, nativeImage, nativeTheme, Notification, screen, session, shell, Tray } = require('electron');
 const { createBarReader } = require('../core/bar');
 const { createWatcher } = require('../core/state');
 const { expand, placePatch, selectionToRegion } = require('../core/geometry');
@@ -14,6 +14,7 @@ const windows = require('./windows');
 
 const READ_EVERY = 1000;
 const PATCH_SIZE = { width: 320, height: 74 }; // razem z miejscem na cień
+const AUTHOR_PAGE = 'https://github.com/awuu';
 const OUTLINE_MARGIN = 5;
 const CHECK_NETWORK_EVERY = 30000;
 
@@ -302,6 +303,8 @@ function handleAction(event, action, value) {
   } else if (homeWindow && sender === homeWindow.webContents) {
     if (action === 'watch') { homeWindow.hide(); startSelecting(); }
     if (action === 'settings') changeSettings(value);
+    // Stały adres, otwierany w przeglądarce użytkownika. Okno nie może podać własnego.
+    if (action === 'author') shell.openExternal(AUTHOR_PAGE);
     if (action === 'height' && Number.isFinite(value)) windows.fitHeight(homeWindow, value);
     if (action === 'pause-shortcut') globalShortcut.unregisterAll();
     if (action === 'resume-shortcut') { registerShortcut(); refreshHome(); }

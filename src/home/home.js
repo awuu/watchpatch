@@ -45,6 +45,7 @@ window.watchpatch.onData(({ language, languages, askLanguage, texts, settings, e
   document.fonts.ready.then(() => window.watchpatch.send('height', document.body.scrollHeight));
 });
 
+get('author').addEventListener('click', () => window.watchpatch.send('author'));
 get('watch').addEventListener('click', () => window.watchpatch.send('watch'));
 get('language').addEventListener('change', (event) => save({ language: event.target.value }));
 get('sound').addEventListener('change', (event) => save({ sound: event.target.checked }));

@@ -155,6 +155,21 @@ const tests = {
     await press({ code: 'KeyP', key: 'p', metaKey: true, altKey: true });
     await until(async () => (await shortcut()) === before, 3000, 'poprzedni skrót');
   },
+  async 'podpis autora otwiera stały adres w przeglądarce'() {
+    const { shell } = require('electron');
+    const original = shell.openExternal;
+    const opened = [];
+    shell.openExternal = async (url) => { opened.push(url); };
+    try {
+      await run(windowOf('home.html'), `document.getElementById('author').click()`);
+      await until(() => opened.length > 0, 3000, 'otwarcie strony');
+      await run(windowOf('home.html'), `window.watchpatch.send('author', 'https://example.com')`);
+      await sleep(200);
+    } finally {
+      shell.openExternal = original;
+    }
+    assert.deepEqual(opened, ['https://github.com/awuu', 'https://github.com/awuu']);
+  },
   async 'okna aplikacji nie łączą się z siecią'() {
     await assert.rejects(run(windowOf('home.html'), `fetch('https://example.com')`));
     const { net } = require('electron');

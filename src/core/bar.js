@@ -308,6 +308,25 @@ function compareRow(image, background, box, row) {
   return null;
 }
 
+// Tuż przed końcem pusta część ma kilka pikseli i sama w sobie wygląda jak
+// zaokrąglona krawędź. Znamy już jednak kolor pustej części i położenie paska,
+// więc mierzymy ją wprost. Bez tego wolny pasek „znikałby” na 98%.
+function readEnding(image, background, memory) {
+  if (!memory || memory.imageWidth !== image.width || memory.imageHeight !== image.height) return null;
+  const { box, winners } = memory;
+  const percents = [];
+  for (const { y, left, right, lead: fill, trail: empty } of winners) {
+    if (!background[y * image.width + box.left - 2] || !background[y * image.width + box.right + 2]) continue;
+    if (differenceAt(image, left + 1, y, fill) > SAME || differenceAt(image, right - 1, y, empty) > SAME) continue;
+    const boundary = findBoundary(image, y, left, right - 1, empty);
+    let whole = true;
+    for (let x = left; x <= right && whole; x++) whole = !background[y * image.width + x];
+    if (whole && right - boundary < Math.max(SHORT_END, heightOf(box))) percents.push(((boundary - left) / (right - left + 1)) * 100);
+  }
+  if (percents.length / winners.length < MIN_VOTES) return null;
+  return percents.sort((a, b) => a - b)[percents.length >> 1];
+}
+
 // Kręcące się kółko: zmieniają się piksele ułożone w pierścień. Środek stoi,
 // a zmiany są w każdym z ośmiu kierunków.
 function isRing(changed, width) {
@@ -413,6 +432,9 @@ function createBarReader() {
     } else if (seen?.type === 'bar') {
       ({ percent, confidence } = seen);
       memory = { ...seen, imageWidth: image.width, imageHeight: image.height };
+    } else {
+      percent = readEnding(image, background, memory);
+      if (percent !== null) ({ confidence } = memory);
     }
 
     if (percent === null) {
