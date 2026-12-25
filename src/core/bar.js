@@ -240,7 +240,9 @@ function readObject(image, background, box) {
   }
   const islands = rows.filter((row) => row.type === 'island');
   if (islands.length / rows.length >= 0.6) {
-    return { type: 'island', box, rows, start: Math.min(...islands.map((row) => row.start)) };
+    // Mediana, bo wygładzony wiersz na skraju paska potrafi wskazać stale to samo miejsce.
+    const starts = islands.map((row) => row.start).sort((a, b) => a - b);
+    return { type: 'island', box, rows, start: starts[starts.length >> 1] };
   }
   return { type: 'plain', box, rows };
 }

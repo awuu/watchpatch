@@ -41,6 +41,14 @@ test('połysk na pełnym pasku to nadal 100%, a nie pasek bez końca', () => {
   for (const result of readAll(reader, images).slice(2)) assert.equal(result.percent, 100);
 });
 
+// Pierwszy piksel, który różni się od tła, idąc od góry.
+function findTop(image) {
+  for (let p = 0; p < image.width * image.height; p++) {
+    if (Math.abs(image.data[p * 4] - image.data[0]) > 8) return { x: p % image.width, y: Math.floor(p / image.width) };
+  }
+  throw new Error('pusty obraz');
+}
+
 test('jeżdżący segment to pasek bez końca', () => {
   const reader = createBarReader();
   const images = [0.1, 0.25, 0.4, 0.55].map((start) => segment(start, start + 0.3));
@@ -57,6 +65,17 @@ test('segment wjeżdżający z lewej nigdy nie dostaje procentu', () => {
     assert.ok(results.every((r) => r.percent === null), `krok ${step}`);
     assert.equal(results.at(-1).kind, 'endless');
   }
+});
+
+test('wygładzony wiersz na skraju nie ukrywa jeżdżącego segmentu', () => {
+  const images = [0.15, 0.3, 0.45, 0.6].map((start) => {
+    const image = segment(start, start + 0.3);
+    // Zawsze ten sam ciemniejszy piksel w górnym wierszu, jak na prawdziwym ekranie.
+    const top = findTop(image);
+    image.data.set([120, 120, 120, 255], (top.y * image.width + top.x + 9) * 4);
+    return image;
+  });
+  assert.equal(readAll(createBarReader(), images).at(-1).kind, 'endless');
 });
 
 test('kręcące się kółko to pasek bez końca', () => {
