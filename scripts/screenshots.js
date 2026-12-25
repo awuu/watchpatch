@@ -61,6 +61,7 @@ async function recordDemo() {
 }
 
 async function photos() {
+  if (process.env.ONLY_WINDOWS) { if (process.env.ONLY_WINDOWS !== 'home') await photoPhone(); return photoHome(); }
   const light = await openDemo({ style: 'stripes', seconds: 60, start: 30 });
   await select(await barOnScreen(light), { beforeRelease: () => shoot(inside(light), path.join(docs, 'select.png')) });
   await until(async () => /about/i.test((await readPatch())?.title), 15000, 'czas');
@@ -108,14 +109,14 @@ async function photoPhone() {
   const home = windowOf('home.html');
   await run(home, `document.getElementById('phone').click()`);
   const url = await until(() => run(home, `document.getElementById('phone-link').hidden ? '' : document.getElementById('url').textContent`), 5000, 'adres panelu');
-  const page = await openDemo({ style: 'stripes', seconds: 26, start: 30 });
+  const page = await openDemo({ style: 'stripes', seconds: 50, start: 45 });
   await select(await barOnScreen(page));
-  const window = new BrowserWindow({ width: 390, height: 800, useContentSize: true, frame: false, show: false, enableLargerThanScreen: true, webPreferences: { partition: 'phone', offscreen: true } });
+  const window = new BrowserWindow({ width: 320, height: 656, useContentSize: true, frame: false, show: false, enableLargerThanScreen: true, webPreferences: { partition: 'phone', offscreen: true } });
   await window.loadURL(url);
   const take = async () => { await sleep(1800); return (await window.webContents.capturePage()).toDataURL(); };
   await until(async () => /about/i.test((await readPatch())?.title), 15000, 'czas');
   const images = [await take()];
-  await untilState('done', 30000);
+  await untilState('done', 40000);
   images.push(await take());
   window.destroy();
   await stop();
@@ -170,8 +171,10 @@ async function sheet(page, file, code) {
 }
 
 app.whenReady().then(async () => {
-  await sleep(1200);
+  await until(() => windowOf('home.html')?.isVisible(), 15000, 'okno główne');
+  await sleep(1000);
   if (frames) await recordDemo();
   if (!process.env.ONLY_GIF) await photos();
+  console.log('gotowe');
   app.exit();
 }).catch((error) => { console.error(error); app.exit(1); });
